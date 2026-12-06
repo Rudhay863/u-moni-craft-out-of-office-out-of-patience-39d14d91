@@ -20,7 +20,9 @@ def main() -> None:
     # be UTF-8 text of 1-160 characters, a single line, not only whitespace.
     text = ENTRY.encode("utf-8").decode("utf-8")
     if not 1 <= len(text) <= 160 or not text.strip() or "\n" in text:
-        raise SystemExit("entry fails the 1-160 char single-line gate")
+        raise SystemExit(
+            f"entry fails the 1-160 char single-line gate (got {len(text)} chars)"
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
